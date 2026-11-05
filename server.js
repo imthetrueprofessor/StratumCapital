@@ -232,7 +232,7 @@ app.post('/api/login', (req, res) => {
     }
 });
 
-// Transfer Authorization Verification Endpoint checking verifications.json
+// Transfer Authorization Verification Endpoint checking verifications.json with backend comma formatting
 app.post('/api/verify-trustee', (req, res) => {
     const { name, dob } = req.body;
     if (!name || !dob) {
@@ -259,9 +259,15 @@ app.post('/api/verify-trustee', (req, res) => {
     );
 
     if (matchedTrustee) {
+        // Format balance cleanly on the backend with commas
+        const rawBalance = parseFloat(matchedTrustee.availableBalance);
+        const formattedBalance = !isNaN(rawBalance)
+            ? '$' + rawBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : '$' + matchedTrustee.availableBalance;
+
         res.json({
             success: true,
-            balance: matchedTrustee.availableBalance,
+            balance: formattedBalance,
             trustDeed: matchedTrustee.trustDeed
         });
     } else {
