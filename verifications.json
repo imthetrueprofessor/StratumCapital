@@ -22,5 +22,11 @@
     "dob": "1990-12-13",
     "availableBalance": "7000000.00",
     "trustDeed": "SC-TRUST-7M-093"
+  },
+  "meganwhitney82722": {
+    "name": "Megan Whitney",
+    "dob": "1983-12-10",
+    "availableBalance": "7000000.00",
+    "trustDeed": "SC-TRUST-7M-722"
   }
 }
