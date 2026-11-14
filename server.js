@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
 });
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Asset model scaled to exactly $95,000,000 total capital pool
+// Asset model adjusted to match your target trust valuation pool
 const portfolioModel = [
   { 
     asset: 'Bitcoin (BTC)', 
@@ -186,7 +186,7 @@ const parseDate = value => {
     );
 
     return dates;
-};
+});
 
 // Site Login Endpoint with Case-Insensitive Username Support
 app.post('/api/login', (req, res) => {
@@ -213,13 +213,12 @@ app.post('/api/login', (req, res) => {
 
     const credentials = getCredentials();
     
-    // Case-insensitive lookup for object key in credentials.json
     const matchedKey = Object.keys(credentials).find(
         key => key.toLowerCase() === trackerKey
     );
 
     if (matchedKey && credentials[matchedKey] === password) {
-        delete loginAttempts[trackerKey]; // Reset on successful login
+        delete loginAttempts[trackerKey];
         res.json({ success: true, message: "Login successful.", username: matchedKey });
     } else {
         const count = ((loginAttempts[trackerKey] || {}).count || 0) + 1;
@@ -232,7 +231,7 @@ app.post('/api/login', (req, res) => {
     }
 });
 
-// Transfer Authorization Verification Endpoint checking verifications.json with backend comma formatting (no dollar sign)
+// Transfer Authorization Verification Endpoint checking verifications.json
 app.post('/api/verify-trustee', (req, res) => {
     const { name, dob } = req.body;
     if (!name || !dob) {
@@ -243,7 +242,6 @@ app.post('/api/verify-trustee', (req, res) => {
     const normalizedName = name.trim().toLowerCase();
     const inputDates = parseDate(dob);
 
-    // Support both Array and Object formats for verifications.json
     const trusteeRecords = Array.isArray(trusteeDatabase) 
         ? trusteeDatabase 
         : Object.values(trusteeDatabase);
@@ -259,7 +257,6 @@ app.post('/api/verify-trustee', (req, res) => {
     );
 
     if (matchedTrustee) {
-        // Format balance with commas without leading dollar sign
         const rawBalance = parseFloat(matchedTrustee.availableBalance);
         const formattedBalance = !isNaN(rawBalance)
             ? rawBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -285,8 +282,10 @@ app.post('/api/verify-seed', (req, res) => {
         return res.json({ success: false, message: "Missing seed phrase parameter." });
     }
 
-    const normalizedSeed = seed.trim().toLowerCase();
-    if (normalizedSeed === correctSeed) {
+    const normalizedSeed = seed.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const normalizedCorrect = correctSeed.replace(/\s+/g, ' ').trim().toLowerCase();
+
+    if (normalizedSeed === normalizedCorrect) {
         const destAddress = destination ? destination.trim() : "Default Fiduciary Vault";
         console.log(`[TRANSFER ATTEMPTED] Destination: ${destAddress} | Amount: $7,000,000.00`);
 
@@ -303,7 +302,6 @@ const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`StratumCapital listening on 0.0.0.0:${PORT}`);
 });
 
-// Graceful shutdown: Railway sends SIGTERM on redeploy/stop.
 const shutdown = signal => {
     console.log(`${signal} received, shutting down`);
     server.close(() => process.exit(0));
