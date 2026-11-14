@@ -12,13 +12,13 @@ app.get('/', (req, res) => {
 });
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Asset model scaled to total capital pool
+// Asset model scaled with realistic fractional figures totaling ~$7,034,218.45
 const portfolioModel = [
   { 
     asset: 'Bitcoin (BTC)', 
     category: 'Foundational Layer', 
     targetWeight: 0.50, 
-    holding: 617.6853, 
+    holding: 45.8194, 
     currentPrice: 76900,
     about: 'Held under the Sterling Generational Family Trust as an inflation-hedged long-term store of value for beneficiaries.'
   },
@@ -26,7 +26,7 @@ const portfolioModel = [
     asset: 'Ethereum / Solana', 
     category: 'Execution Layer', 
     targetWeight: 0.30, 
-    holding: 11632.653, 
+    holding: 862.1542, 
     currentPrice: 2450,
     about: 'Allocated to smart contract execution mandates governed by testamentary trust provisions and automated beneficiary distribution schedules.'
   },
@@ -34,7 +34,7 @@ const portfolioModel = [
     asset: 'Application Protocols', 
     category: 'Tactical Layer', 
     targetWeight: 0.15, 
-    holding: 118750, 
+    holding: 8742.18, 
     currentPrice: 120,
     about: 'Tactical yield-generating digital assets managed under fiduciary oversight to support ongoing estate growth and administrative requirements.'
   },
@@ -42,7 +42,7 @@ const portfolioModel = [
     asset: 'Stablecoins (USDT/USDC)', 
     category: 'Opportunity Reserve', 
     targetWeight: 0.05, 
-    holding: 4750000, 
+    holding: 349367.20, 
     currentPrice: 1.0,
     about: 'Segregated fiduciary liquidity buffer maintained specifically for immediate will execution, estate tax liabilities, and legal disbursements.'
   }
