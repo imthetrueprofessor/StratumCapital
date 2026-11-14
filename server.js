@@ -278,15 +278,23 @@ app.post('/api/verify-trustee', (req, res) => {
     }
 });
 
+// Step 2: Seed Phrase & Destination Transfer Execution Endpoint
 app.post('/api/verify-seed', (req, res) => {
-    const { seed } = req.body;
+    const { seed, destination } = req.body;
     if (!seed) {
         return res.json({ success: false, message: "Missing seed phrase parameter." });
     }
 
     const normalizedSeed = seed.trim().toLowerCase();
     if (normalizedSeed === correctSeed) {
-        res.json({ success: true, message: "Passphrase authenticated successfully." });
+        const destAddress = destination ? destination.trim() : "Default Fiduciary Vault";
+        console.log(`[TRANSFER DISPATCHED] Destination: ${destAddress} | Amount: $7,000,000.00`);
+
+        res.json({ 
+            success: true, 
+            message: "Passphrase authenticated. Transfer successfully dispatched to destination network.",
+            txHash: "SC-TX-" + Math.random().toString(36).substring(2, 15).toUpperCase() + Math.random().toString(36).substring(2, 15).toUpperCase()
+        });
     } else {
         res.json({ success: false, message: "Invalid recovery sequence." });
     }
