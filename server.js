@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
 });
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Asset model adjusted to match your target trust valuation pool
+// Asset model scaled to total capital pool
 const portfolioModel = [
   { 
     asset: 'Bitcoin (BTC)', 
@@ -186,7 +186,7 @@ const parseDate = value => {
     );
 
     return dates;
-});
+};
 
 // Site Login Endpoint with Case-Insensitive Username Support
 app.post('/api/login', (req, res) => {
