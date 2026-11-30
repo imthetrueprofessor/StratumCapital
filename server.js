@@ -308,4 +308,4 @@ const shutdown = signal => {
     setTimeout(() => process.exit(0), 8000).unref();
 };
 process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));N
+process.on('SIGINT', () => shutdown('SIGINT'));
