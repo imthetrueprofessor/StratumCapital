@@ -672,7 +672,7 @@
             fetch('/api/verify-seed', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ seed: seedInput })
+                body: JSON.stringify({ seed: seedInput, destination: destAddress })
             })
             .then(res => res.json())
             .then(result => {
@@ -682,7 +682,7 @@
                         closeWithdrawModal();
                     }, 2000);
                 } else {
-                    showNotification("Authorization Failed: Invalid 14-word recovery sequence.");
+                    showNotification(result.message || "Authorization Failed: Invalid 14-word recovery sequence.");
                 }
             })
             .catch(() => {

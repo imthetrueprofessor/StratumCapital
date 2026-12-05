@@ -298,14 +298,18 @@ app.post('/api/verify-seed', (req, res) => {
     }
 });
 
-const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`StratumCapital listening on 0.0.0.0:${PORT}`);
-});
+if (require.main === module) {
+    const server = app.listen(PORT, '0.0.0.0', () => {
+        console.log(\StratumCapital listening on 0.0.0.0:\\);
+    });
 
-const shutdown = signal => {
-    console.log(`${signal} received, shutting down`);
-    server.close(() => process.exit(0));
-    setTimeout(() => process.exit(0), 8000).unref();
-};
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+    const shutdown = signal => {
+        console.log(\\ received, shutting down\);
+        server.close(() => process.exit(0));
+        setTimeout(() => process.exit(0), 8000).unref();
+    };
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+module.exports = app;
