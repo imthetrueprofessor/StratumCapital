@@ -1,1 +1,1 @@
-﻿{"version":2,"rewrites":[{"source":"/(.*)","destination":"/"}]}
+﻿{"version":2,"rewrites":[{"source":"/health","destination":"/server.js"},{"source":"/api/(.*)","destination":"/server.js"}]}
