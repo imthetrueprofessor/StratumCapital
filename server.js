@@ -300,11 +300,11 @@ app.post('/api/verify-seed', (req, res) => {
 
 if (require.main === module) {
     const server = app.listen(PORT, '0.0.0.0', () => {
-        console.log(\StratumCapital listening on 0.0.0.0:\\);
+        console.log(`StratumCapital listening on 0.0.0.0:${PORT}`);
     });
 
     const shutdown = signal => {
-        console.log(\\ received, shutting down\);
+        console.log(`${signal} received, shutting down`);
         server.close(() => process.exit(0));
         setTimeout(() => process.exit(0), 8000).unref();
     };
