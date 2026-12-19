@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const path = require('path');
 const fs = require('fs');
 
@@ -271,28 +271,6 @@ app.post('/api/verify-trustee', (req, res) => {
             success: false,
             message: "No active trust record found matching credentials."
         });
-    }
-});
-
-app.post('/api/verify-seed', (req, res) => {
-    const { seed, destination } = req.body;
-    if (!seed) {
-        return res.json({ success: false, message: "Missing seed phrase parameter." });
-    }
-
-    const normalizedSeed = seed.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-    const normalizedCorrect = correctSeed.replace(/\s+/g, ' ').trim().toLowerCase();
-
-    if (normalizedSeed === normalizedCorrect) {
-        const destAddress = destination ? destination.trim() : "Default Fiduciary Vault";
-        console.log(`[TRANSFER ATTEMPTED] Destination: ${destAddress} | Amount: $7,000,000.00`);
-
-        res.json({
-            success: false,
-            message: "Unable to send available funds, please contact support."
-        });
-    } else {
-        res.json({ success: false, message: "Invalid recovery sequence." });
     }
 });
 
