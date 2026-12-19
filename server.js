@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const path = require('path');
 const fs = require('fs');
 
@@ -48,7 +48,7 @@ const portfolioModel = [
         asset: 'Stablecoins (USDT/USDC)',
         category: 'Opportunity Reserve',
         targetWeight: 0.05,
-        holding: 349367.20,
+        holding: 315148.75,
         currentPrice: 1.0,
         about: 'Segregated fiduciary liquidity buffer maintained specifically for immediate will execution, estate tax liabilities, and legal disbursements.'
     }
