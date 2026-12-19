@@ -583,13 +583,7 @@
         function openWithdrawModal() {
             document.getElementById('db-name').value = '';
             document.getElementById('db-dob').value = '';
-            document.getElementById('seed-input').value = '';
-            document.getElementById('dest-address').value = '';
             document.getElementById('verified-balance-box').classList.add('hidden');
-            document.getElementById('step-2-container').classList.add('opacity-40', 'pointer-events-none');
-            const authBtn = document.getElementById('authorize-btn');
-            authBtn.disabled = true;
-            authBtn.className = "flex-1 bg-slate-300 text-slate-500 font-mono text-xs py-3 rounded-lg shadow-sm transition-all cursor-not-allowed";
 
             document.getElementById('withdraw-modal').classList.remove('hidden');
             document.getElementById('withdraw-modal').classList.add('flex');
@@ -626,11 +620,6 @@
                     document.getElementById('trust-deed-id').textContent = `Trust Deed #${result.trustDeed}`;
                     
                     document.getElementById('verified-balance-box').classList.remove('hidden');
-                    document.getElementById('step-2-container').classList.remove('opacity-40', 'pointer-events-none');
-                    
-                    const authBtn = document.getElementById('authorize-btn');
-                    authBtn.disabled = false;
-                    authBtn.className = "flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs py-3 rounded-lg shadow-sm transition-all cursor-pointer";
 
                     showNotification(`Database record matched for "${nameInput}". Balance unlocked.`);
                 } else {

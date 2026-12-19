@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const path = require('path');
 const fs = require('fs');
 
@@ -89,8 +89,6 @@ function getCredentials() {
     }
     return {};
 }
-
-const correctSeed = "stratum capital anchor quantum beacon ledger horizon prime stellar matrix nexus kinetic summit vortex";
 
 app.get('/api/portfolio', (req, res) => {
     const valuation = portfolioModel.map(item => ({
